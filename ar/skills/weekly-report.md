@@ -25,6 +25,6 @@
 
 ## مكان الحفظ
 
-`notes/reports/YYYY-MM-DD-weekly.md` بتاريخ آخر يوم في الأسبوع.
+‏`notes/reports/YYYY-MM-DD-weekly.md` بتاريخ آخر يوم في الأسبوع.
 
 </div>

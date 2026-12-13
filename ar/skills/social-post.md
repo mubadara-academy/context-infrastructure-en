@@ -22,6 +22,6 @@
 
 ## مكان الحفظ
 
-`posts/YYYY-MM-DD-topic.md` بنسخ `posts/TEMPLATE.md`
+‏`posts/YYYY-MM-DD-topic.md` بنسخ `posts/TEMPLATE.md`
 
 </div>

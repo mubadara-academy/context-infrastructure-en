@@ -6,7 +6,7 @@
 
 <div dir="rtl">
 
-**العربية.** فكرة هذا المشروع وبنيته مأخوذتان من [grapeot/context-infrastructure](https://github.com/grapeot/context-infrastructure) و[نسخته الإنجليزية](https://github.com/grapeot/context-infrastructure-en)، وهما متاحان برخصة MIT. أعدنا كتابة المبادئ والمهارات بكلماتنا لتناسب المتعلمين لدينا، وكتبنا أدوات جديدة، وأضفنا حالة للتدريب. ولم ننقل التجارب الشخصية للمؤلف الأصلي. الشكر للمؤلف. وتوضح الجداول مصدر كل جزء.
+‏**العربية.** فكرة هذا المشروع وبنيته مأخوذتان من [grapeot/context-infrastructure](https://github.com/grapeot/context-infrastructure) و[نسخته الإنجليزية](https://github.com/grapeot/context-infrastructure-en)، وهما متاحان برخصة MIT. أعدنا كتابة المبادئ والمهارات بكلماتنا لتناسب المتعلمين لدينا، وكتبنا أدوات جديدة، وأضفنا حالة للتدريب. ولم ننقل التجارب الشخصية للمؤلف الأصلي. الشكر للمؤلف. وتوضح الجداول مصدر كل جزء.
 
 </div>
 

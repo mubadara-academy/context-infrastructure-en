@@ -22,6 +22,6 @@
 
 ## مكان الحفظ
 
-`skills/name.md` بعد موافقتي.
+‏`skills/name.md` بعد موافقتي.
 
 </div>
