@@ -37,4 +37,4 @@ Compare the two. Which one could you send to your manager?
 
 > Turn example/meeting-transcript.md into meeting notes. Follow skills/meeting-notes.md and use the names in example/names.md.
 
-When you finish, check your results with the answers folder on the project page.
+When you finish, compare your results with `answers.md`.

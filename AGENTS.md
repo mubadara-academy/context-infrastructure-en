@@ -20,6 +20,8 @@ If `USER.md` is still blank, tell me, and offer to fill it in by asking me a few
 | Numbers, scheduled jobs or posts | `tools/README.md` |
 | Practice with the made-up company Qafilah Delivery | `example/README.md` |
 
+`answers.md` holds the answers to the practice. Do not open it unless I ask.
+
 ## Where to save
 
 | Result | Folder |

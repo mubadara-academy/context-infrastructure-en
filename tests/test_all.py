@@ -15,11 +15,10 @@ from unittest import mock
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = ["en", "ar", "zh"]
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "en" / "tools" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, ROOT / "tools" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -39,13 +38,13 @@ class Temp(unittest.TestCase):
     def setUp(self):
         self.box = tempfile.TemporaryDirectory()
         self.addCleanup(self.box.cleanup)
-        self.root = Path(self.box.name) / "en"
-        shutil.copytree(ROOT / "en", self.root)
+        self.root = Path(self.box.name) / "workspace"
+        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(".git", "__pycache__", ".env"))
 
 
 class Stats(unittest.TestCase):
     def test_practice_numbers(self):
-        rows = stats.load(ROOT / "en/example/data/deliveries.csv", "date", ["orders", "on_time", "delivered", "cod_collected_sar"])
+        rows = stats.load(ROOT / "example/data/deliveries.csv", "date", ["orders", "on_time", "delivered", "cod_collected_sar"])
         text = stats.report(rows, dt.date(2026, 11, 28), 7, ["orders", "cod_collected_sar"], [("on_time", "delivered")], ["hub", "shift"])
         self.assertIn("| orders | 1,792 | 2,044 | +14.1% |", text)
         self.assertIn("| on_time / delivered | 93.3% | 89.5% | -3.8 points |", text)
@@ -94,9 +93,8 @@ class Post(Temp):
         self.assertEqual(post.check(settings, versions, self.limits), [])
 
     def test_template_is_not_ready_to_send(self):
-        for lang in LANGS:
-            settings, versions = post.read_post(ROOT / lang / "posts/TEMPLATE.md")
-            self.assertTrue(post.check(settings, versions, self.limits), lang)
+        settings, versions = post.read_post(ROOT / "posts/TEMPLATE.md")
+        self.assertTrue(post.check(settings, versions, self.limits))
 
     def test_nothing_is_sent_without_every_step(self):
         for kw, status in [({"real": False}, "approved"), ({}, "draft"), ({"typed": "yes"}, "approved"), ({"url": "http://example.com"}, "approved")]:
@@ -159,43 +157,30 @@ class Jobs(Temp):
         self.assertEqual(self.run_it("../AGENTS")[0], 2)
         self.assertEqual(self.run_it("nothing")[0], 2)
 
-    def test_jobs_run_in_every_language(self):
-        for lang in LANGS:
-            for f in (ROOT / lang / "jobs").glob("*.md"):
-                if f.name == "README.md":
-                    continue
-                settings, text = run_job.read_job(f)
-                self.assertGreaterEqual(int(settings["every_days"]), 1)
-                self.assertIn("{date}", text)
-                shutil.copy(f, self.root / "jobs" / f.name)
-                self.agent("print('ok')")
-                waits = f.stem in ("news-brief", "newsletter-draft")
-                self.assertEqual(self.run_it(f.stem, again=True)[0], 2 if waits else 0, f)
+    def test_every_job_runs(self):
+        for f in (ROOT / "jobs").glob("*.md"):
+            if f.name == "README.md":
+                continue
+            settings, text = run_job.read_job(f)
+            self.assertGreaterEqual(int(settings["every_days"]), 1)
+            self.assertIn("{date}", text)
+            self.agent("print('ok')")
+            waits = f.stem in ("news-brief", "newsletter-draft")
+            self.assertEqual(self.run_it(f.stem, again=True)[0], 2 if waits else 0, f)
 
 
 class Content(unittest.TestCase):
-    def test_same_files_in_every_language(self):
-        lists = [sorted(str(p.relative_to(ROOT / l)) for p in (ROOT / l).rglob("*") if p.is_file() and "__pycache__" not in p.parts) for l in LANGS]
-        self.assertEqual(lists[0], lists[1])
-        self.assertEqual(lists[0], lists[2])
-
-    def test_tools_and_data_are_identical(self):
-        for f in ["tools/stats.py", "tools/post.py", "tools/run_job.py", "tools/config.json", ".env.example", "example/data/deliveries.csv"]:
-            self.assertEqual(len({(ROOT / l / f).read_bytes() for l in LANGS}), 1, f)
-
     def test_every_skill_is_listed(self):
-        for lang in LANGS:
-            folder = ROOT / lang / "skills"
-            listed = re.findall(r"^\| `([\w-]+\.md)`", (folder / "INDEX.md").read_text(encoding="utf-8"), re.M)
-            self.assertEqual(sorted(listed), sorted(p.name for p in folder.glob("*.md") if p.name != "INDEX.md"))
+        folder = ROOT / "skills"
+        listed = re.findall(r"^\| `([\w-]+\.md)`", (folder / "INDEX.md").read_text(encoding="utf-8"), re.M)
+        self.assertEqual(sorted(listed), sorted(p.name for p in folder.glob("*.md") if p.name != "INDEX.md"))
 
     def test_mentioned_files_exist(self):
-        for f in list(ROOT.rglob("*.md")):
+        for f in ROOT.rglob("*.md"):
             for link in re.findall(r"\]\((?!https?:|#|mailto:)([^)]+)\)", f.read_text(encoding="utf-8")):
                 self.assertTrue((f.parent / link).exists(), (f, link))
-        for lang in LANGS:
-            for name in re.findall(r"`([\w/.-]+\.(?:md|py|json))`", (ROOT / lang / "AGENTS.md").read_text(encoding="utf-8")):
-                self.assertTrue((ROOT / lang / name).exists() or (ROOT / lang / "tools" / name).exists(), (lang, name))
+        for name in re.findall(r"`([\w/.-]+\.(?:md|py|json))`", (ROOT / "AGENTS.md").read_text(encoding="utf-8")):
+            self.assertTrue((ROOT / name).exists() or (ROOT / "tools" / name).exists(), name)
 
 
 if __name__ == "__main__":

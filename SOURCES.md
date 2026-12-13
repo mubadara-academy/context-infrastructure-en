@@ -1,14 +1,6 @@
 # Sources
 
-**English.** The idea and structure of this project come from [grapeot/context-infrastructure](https://github.com/grapeot/context-infrastructure) and its [English version](https://github.com/grapeot/context-infrastructure-en), which are offered under the MIT License. We rewrote the principles and skills in our own words for our learners, wrote new tools, and added a practice case. The original author's personal experiences are not included here. Thank you to the author. The tables show where each part came from.
-
-**中文。** 这个项目的思路和结构来自 [grapeot/context-infrastructure](https://github.com/grapeot/context-infrastructure) 和它的[英文版](https://github.com/grapeot/context-infrastructure-en)，原项目采用 MIT 许可。我们为自己的学员用自己的话重写了原则和技能，重新写了工具，并加了一个练习案例。原作者的个人经历没有放进来。感谢原作者。下面的表格列出每一部分的来历。
-
-<div dir="rtl">
-
-‏**العربية.** فكرة هذا المشروع وبنيته مأخوذتان من [grapeot/context-infrastructure](https://github.com/grapeot/context-infrastructure) و[نسخته الإنجليزية](https://github.com/grapeot/context-infrastructure-en)، وهما متاحان برخصة MIT. أعدنا كتابة المبادئ والمهارات بكلماتنا لتناسب المتعلمين لدينا، وكتبنا أدوات جديدة، وأضفنا حالة للتدريب. ولم ننقل التجارب الشخصية للمؤلف الأصلي. الشكر للمؤلف. وتوضح الجداول مصدر كل جزء.
-
-</div>
+The idea, the name and the structure of this project come from [grapeot/context-infrastructure](https://github.com/grapeot/context-infrastructure) and its [English version](https://github.com/grapeot/context-infrastructure-en), which are offered under the MIT License. We rewrote the principles and skills in our own words for our learners, wrote new tools, and added a practice case. The original author's personal experiences are not included here. Thank you to the author. The tables show where each part came from.
 
 Versions read: `context-infrastructure` 74511fbd, `context-infrastructure-en` 0771f286, December 2026.
 
@@ -101,7 +93,7 @@ Versions read: `context-infrastructure` 74511fbd, `context-infrastructure-en` 07
 
 Written by us: `weekly-report.md`, `meeting-notes.md`.
 
-Left out: `mac_universal_clipboard`, which repairs one feature between Apple devices. From `playwright_ajax_capture` we kept only the idea of repeating steps safely; we do not teach calling a website's hidden interfaces. From `openreview` we did not keep the command-line program.
+Left out: `mac_universal_clipboard`, which repairs one feature between Apple devices. From `playwright_ajax_capture` we kept only the idea of repeating steps safely. We do not teach calling a website's hidden interfaces. From `openreview` we did not keep the command-line program.
 
 ## Scripts and workspace files
 
