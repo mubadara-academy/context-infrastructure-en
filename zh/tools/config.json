@@ -1,0 +1,24 @@
+{
+  "agent": "",
+  "time_limit_minutes": 20,
+  "agents": {
+    "claude": {
+      "files": ["claude", "-p", "--tools", "Read,Glob,Grep", "--permission-mode", "dontAsk", "--strict-mcp-config"],
+      "web": ["claude", "-p", "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch", "--permission-mode", "dontAsk", "--strict-mcp-config"]
+    },
+    "codex": {
+      "files": ["codex", "exec", "--sandbox", "read-only", "--skip-git-repo-check", "-"],
+      "web": ["codex", "exec", "--sandbox", "read-only", "--skip-git-repo-check", "-"]
+    },
+    "grok": {
+      "files": ["grok", "--prompt-file", "{prompt_file}", "--tools", "read_file,grep,list_dir"],
+      "web": ["grok", "--prompt-file", "{prompt_file}", "--tools", "web_search,web_fetch"]
+    }
+  },
+  "post_limits": {
+    "x": 280,
+    "linkedin": 3000,
+    "instagram": 2200,
+    "community": 10000
+  }
+}

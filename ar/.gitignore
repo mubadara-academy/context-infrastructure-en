@@ -1,0 +1,8 @@
+<div dir="rtl">
+
+.env
+__pycache__/
+.DS_Store
+posts/sent.csv
+
+</div>
